@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلة المشتريات | بهجة</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.cart-container-page {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+.status-box {
+    background: #ffebcd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.bank-details {
+    text-align: right;
+    background: #fdfaf5;
+    padding: 20px;
+    border: 2px dashed #d4a373;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.input-group {
+    margin-bottom: 15px;
+    text-align: right;
+}
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.confirm-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+.confirm-btn:hover { background: #d4a373; }
+.input-error {
+  border: 2px solid red !important;
+}   
+</style>
+<style>
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(5px); }
+  50% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+.shake {
+  animation: shake 0.3s;
+}
+</style>
+</head>
+
+<body class="header-links a:hover">
+
+<header class="header">
+<img src="https://cdn.salla.sa/cdn-cgi/image/fit=scale-down,width=400,height=400,onerror=redirect,format=auto/EqAYD/gDz6RQMCkTSMRKQSXzrUYmn01p8qciafe8Jfh7AN.png" class="logo">
+<nav class="nav">
+      <a href="index.html">الرئيسية</a>
+<a href="التواصل.html">التواصل</a>
+</nav>
+</header>
+
+<div class="cart-container-page">
+<h2>إتمام الطلب</h2>
+
+<p>
+    للانتقال الى صفحة سياسة الاستبدال والاسترجاع 
+    
+</p>
+<h4>
+    
+    <a href="سياسة الاستبدال والاستراجاع.html"> اضغظ هنا </a> 
+</h4>
+
+
+
+
+
+
+<div class="status-box">
+<p id="cart-status">جاري التحقق...</p>
+</div>
+
+<div class="input-group">
+<label>الاسم الكامل:</label>
+<input type="text" id="customer-name">
+</div>
+
+<div class="input-group">
+<label>رقم الجوال:</label>
+<input type="tel" id="customer-phone">
+
+<small id="phone-error" style="color:red; display:none;">
+رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام
+</small>
+
+<small id="success-msg" style="color:green; display:none;">
+✔ البيانات صحيحة
+</small>
+
+</div>
+<div>
+    
+
+    <div>
+    <a href="تاكيد_الطلب.html" class="confirm-btn" id="confirmBtn" style="pointer-events:none; opacity:0.5;">
+        تأكيدالطلب
+    </a>
+</div>
+
+
+</div>
+<script>
+const nameInput = document.getElementById("customer-name");
+const phoneInput = document.getElementById("customer-phone");
+const confirmBtn = document.getElementById("confirmBtn");
+const phoneError = document.getElementById("phone-error");
+
+function isValidSaudiPhone(phone) {
+    return /^05\d{8}$/.test(phone);
+}
+
+function checkInputs() {
+    const nameFilled = nameInput.value.trim() !== "";
+    const phoneValue = phoneInput.value.trim();
+    const phoneValid = isValidSaudiPhone(phoneValue);
+
+    if (phoneValue === "") {
+        phoneError.style.display = "none";
+    } else if (!phoneValid) {
+        phoneError.style.display = "block";
+    } else {
+        phoneError.style.display = "none";
+    }
+
+    if (nameFilled && phoneValid) {
+        confirmBtn.style.pointerEvents = "auto";
+        confirmBtn.style.opacity = "1";
+    } else {
+        confirmBtn.style.pointerEvents = "none";
+        confirmBtn.style.opacity = "0.5";
+    }
+}
+
+nameInput.addEventListener("input", checkInputs);
+phoneInput.addEventListener("input", checkInputs);
+</script>
+<script>
+phoneInput.addEventListener("paste", e => e.preventDefault());
+</script>
+<script>
+phoneInput.addEventListener("input", () => {
+    phoneInput.value = phoneInput.value.replace(/\D/g, '');
+});
+</script>
+<script>
+    confirmBtn.addEventListener("click", (e) => {
+    confirmBtn.innerText = "جاري التحويل...";
+});
+</script>
+</body>
+</html>
